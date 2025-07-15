@@ -1,0 +1,38 @@
+server:
+  port: ${APPLICATION_PORT}
+  jetty:
+    max-http-response-header-size: ${HTTP_MAX_HEADER_SIZE:10MB}
+spring:
+  application:
+    name: 'event-horizon'
+  datasource:
+    hikari:
+      maximumPoolSize: ${DB_MAX_POOL_SIZE}
+      maxLifetime: ${DB_MAX_LIFETIME}
+      idleTimeout: ${DB_IDLE_TIMEOUT}
+      connection-test-query: SELECT 1
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_DRIVER}://${DB_HOST}:${DB_PORT}/${DB_NAME}?${DB_PARAM}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA}
+    hibernate:
+      ddl-auto: validate
+
+  liquibase:
+    change-log: db.changelog/0001_changelog.xml
+    liquibase-schema: ${DB_SCHEMA}
+    default-schema: ${DB_SCHEMA}
+    enabled: ${LIQUBASE_ENABLE}
+
+springdoc:
+  api-docs:
+    path: /api/v1/event-horizon/api-docs
+  swagger-ui:
+    path: /api/v1/event-horizon/idnex.html
