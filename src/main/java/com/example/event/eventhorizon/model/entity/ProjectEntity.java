@@ -11,22 +11,25 @@ import java.util.Set;
 @Entity
 @Getter
 @Setter
-@Table(name = "project")
+@Table(name = "projects")
 public class ProjectEntity {
 
     @Id
     @Column(name = "project_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long project_id;
+    private Long projectId;
 
-    @Column(name = "name")
-    private String name;
+    @Column(name = "project_name")
+    private String projectName;
 
     @Column(name = "description")
     private String description;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "project")
     private Set<TaskEntity> tasks;
+
+    @Column(name = "is_archived")
+    private Boolean isArchived;
 
     @Embedded
     private CreateData createData;

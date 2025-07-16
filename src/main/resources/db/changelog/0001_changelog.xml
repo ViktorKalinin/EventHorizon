@@ -2,9 +2,12 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+                   logicalFilePath="path-independent">
 
-    <changeSet id="0" author="admin">
-
+    <changeSet id="tag-01.000.00" author="vkalinin">
+        <tagDatabase tag="01.000.00"/>
     </changeSet>
+    <include file="01.000.00/project_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.000.00/task_01.sql" relativeToChangelogFile="true"/>
 </databaseChangeLog>

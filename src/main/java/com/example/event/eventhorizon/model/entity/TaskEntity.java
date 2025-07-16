@@ -13,31 +13,33 @@ import java.util.UUID;
 @Entity
 @Getter
 @Setter
-@Table(name = "task")
+@Table(name = "tasks")
 public class TaskEntity {
 
     @Id
     @Column(name = "task_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private UUID taskId;
+    private Long taskId;
 
     @Column(name = "title")
     private String title;
 
-    @Column(name = "title")
+    @Column(name = "description")
     private String description;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "priority")
+    @Enumerated(EnumType.STRING)
     private TaskPriority priority;
 
     @Column(name = "status")
+    @Enumerated(EnumType.STRING)
     private TaskStatus status;
 
+    @Column(name = "assigned_by")
     private Long assignedBy;
 
     @ManyToOne
-    @JoinColumn(name = "project_id", referencedColumnName = "task_id")
+    @JoinColumn(name = "project_id", referencedColumnName = "project_id")
     private ProjectEntity project;
 
     @Embedded

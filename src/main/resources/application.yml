@@ -1,7 +1,8 @@
 server:
-  port: ${APPLICATION_PORT}
+  port: 9090
   jetty:
     max-http-response-header-size: ${HTTP_MAX_HEADER_SIZE:10MB}
+
 spring:
   application:
     name: 'event-horizon'
@@ -12,7 +13,7 @@ spring:
       idleTimeout: ${DB_IDLE_TIMEOUT}
       connection-test-query: SELECT 1
     driver-class-name: org.postgresql.Driver
-#    url: ${DB_DRIVER}://${DB_HOST}:${DB_PORT}/${DB_NAME}?${DB_PARAM}
+    url: ${DB_DRIVER}://${DB_HOST}:${DB_PORT}/${DB_NAME}?${DB_PARAM}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
 
@@ -26,10 +27,10 @@ spring:
       ddl-auto: validate
 
   liquibase:
-    change-log: db.changelog/0001_changelog.xml
+    change-log: classpath:/db/changelog/0001_changelog.xml
     liquibase-schema: ${DB_SCHEMA}
     default-schema: ${DB_SCHEMA}
-    enabled: ${LIQUBASE_ENABLE}
+    enabled: true
 
 springdoc:
   api-docs:
