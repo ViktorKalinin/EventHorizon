@@ -2,15 +2,11 @@ package com.example.event.eventhorizon.model.dto;
 
 import com.example.event.eventhorizon.model.enums.TaskPriority;
 import com.example.event.eventhorizon.model.enums.TaskStatus;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
-
-import java.util.UUID;
 
 @Getter
 @SuperBuilder
