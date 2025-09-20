@@ -8,8 +8,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.UUID;
-
 @Entity
 @Getter
 @Setter
@@ -38,7 +36,10 @@ public class TaskEntity {
     @Column(name = "assigned_by")
     private Long assignedBy;
 
-    @ManyToOne
+    @Column(name = "assigned_to")
+    private Long assignedTo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id", referencedColumnName = "project_id")
     private ProjectEntity project;
 
