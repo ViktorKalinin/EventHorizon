@@ -1,13 +1,11 @@
 package com.example.event.eventhorizon.model.enums;
 
-
 public enum TaskStatus {
-    TODO,
+    BACKLOG,
     OPEN,
     IN_PROGRESS,
-    READY_FOR_QA,
-    TEST,
-    RESOLVED,
+    REVIEW,
+    DONE,
     CLOSED,
     REOPENED
 }

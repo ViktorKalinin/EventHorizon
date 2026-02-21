@@ -1,39 +1,58 @@
 server:
-  port: 9090
-  jetty:
-    max-http-response-header-size: ${HTTP_MAX_HEADER_SIZE:10MB}
+  port: ${SERVER_PORT:9090}
 
 spring:
   application:
-    name: 'event-horizon'
+    name: event-horizon
+
   datasource:
-    hikari:
-      maximumPoolSize: ${DB_MAX_POOL_SIZE}
-      maxLifetime: ${DB_MAX_LIFETIME}
-      idleTimeout: ${DB_IDLE_TIMEOUT}
-      connection-test-query: SELECT 1
     driver-class-name: org.postgresql.Driver
-    url: ${DB_DRIVER}://${DB_HOST}:${DB_PORT}/${DB_NAME}?${DB_PARAM}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:event_horizon}
+    username: ${DB_USERNAME:event_user}
+    password: ${DB_PASSWORD:event_password}
+    hikari:
+      maximum-pool-size: ${DB_MAX_POOL_SIZE:20}
+      max-lifetime: ${DB_MAX_LIFETIME:1800000}
+      idle-timeout: ${DB_IDLE_TIMEOUT:600000}
+      connection-test-query: SELECT 1
 
   jpa:
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
     open-in-view: false
-    properties:
-      hibernate:
-        default_schema: ${DB_SCHEMA}
     hibernate:
       ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:public}
+        format_sql: true
 
   liquibase:
     change-log: classpath:/db/changelog/0001_changelog.xml
-    liquibase-schema: ${DB_SCHEMA}
-    default-schema: ${DB_SCHEMA}
+    default-schema: ${DB_SCHEMA:public}
+    liquibase-schema: ${DB_SCHEMA:public}
     enabled: true
+
+  cache:
+    type: simple
+
+  task:
+    execution:
+      pool:
+        core-size: 4
+        max-size: 16
+        queue-capacity: 500
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
 
 springdoc:
   api-docs:
     path: /api/v1/event-horizon/api-docs
   swagger-ui:
-    path: /api/v1/event-horizon/idnex.html
+    path: /api/v1/event-horizon/index.html
+
+notifications:
+  email:
+    enabled: ${NOTIFICATIONS_EMAIL_ENABLED:false}

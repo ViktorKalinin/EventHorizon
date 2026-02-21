@@ -1,19 +1,22 @@
 package com.example.event.eventhorizon.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.swagger.v3.core.converter.ModelConverter;
-import io.swagger.v3.core.converter.ModelConverters;
-import io.swagger.v3.core.jackson.ModelResolver;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.License;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-@Component
-@RequiredArgsConstructor
+@Configuration
 public class SwaggerConfiguration {
 
-    private final ObjectMapper objectMapper;
-
-    public void configureSwagger() {
-        ModelConverters.getInstance().addConverter(new ModelResolver(objectMapper));
+    @Bean
+    public OpenAPI eventHorizonOpenApi() {
+        return new OpenAPI().info(new Info()
+                .title("Event Horizon API")
+                .version("v1")
+                .description("Jira-like task management API")
+                .contact(new Contact().name("Event Horizon Team").email("dev@eventhorizon.local"))
+                .license(new License().name("Apache 2.0")));
     }
 }

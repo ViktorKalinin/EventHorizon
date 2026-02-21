@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event-horizon-app
+    ports:
+      - "9090:9090"
+    environment:
+      SERVER_PORT: 9090
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: event_horizon
+      DB_USERNAME: event_user
+      DB_PASSWORD: event_password
+      DB_SCHEMA: public
+      NOTIFICATIONS_EMAIL_ENABLED: false
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17
+    container_name: event-horizon-postgres
+    environment:
+      POSTGRES_USER: event_user
+      POSTGRES_PASSWORD: event_password
+      POSTGRES_DB: event_horizon
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U event_user -d event_horizon"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

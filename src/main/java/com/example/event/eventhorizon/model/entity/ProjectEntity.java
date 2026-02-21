@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -19,22 +20,21 @@ public class ProjectEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long projectId;
 
-    @Column(name = "project_name")
+    @Column(name = "project_name", nullable = false)
     private String projectName;
 
     @Column(name = "description")
     private String description;
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "project")
-    private Set<TaskEntity> tasks;
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "project")
+    private Set<TaskEntity> tasks = new HashSet<>();
 
-    @Column(name = "is_archived")
-    private Boolean isArchived;
+    @Column(name = "is_archived", nullable = false)
+    private Boolean isArchived = Boolean.FALSE;
 
     @Embedded
     private CreateData createData;
 
     @Embedded
     private UpdateData updateData;
-
 }

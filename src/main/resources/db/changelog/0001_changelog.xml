@@ -8,6 +8,26 @@
     <changeSet id="tag-01.000.00" author="vkalinin">
         <tagDatabase tag="01.000.00"/>
     </changeSet>
+
     <include file="01.000.00/project_01.sql" relativeToChangelogFile="true"/>
     <include file="01.000.00/task_01.sql" relativeToChangelogFile="true"/>
+
+    <changeSet id="tag-01.001.00" author="codex">
+        <tagDatabase tag="01.001.00"/>
+    </changeSet>
+
+    <include file="01.001.00/user_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.001.00/sprint_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.001.00/task_alter_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.001.00/task_comment_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.001.00/task_audit_log_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.001.00/indexes_01.sql" relativeToChangelogFile="true"/>
+
+    <changeSet id="tag-01.002.00" author="codex">
+        <tagDatabase tag="01.002.00"/>
+    </changeSet>
+
+    <include file="01.002.00/task_hierarchy_softdelete_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.002.00/task_attachment_01.sql" relativeToChangelogFile="true"/>
+    <include file="01.002.00/indexes_01.sql" relativeToChangelogFile="true"/>
 </databaseChangeLog>
